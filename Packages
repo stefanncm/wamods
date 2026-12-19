@@ -118,3 +118,43 @@ Icon: https://stefanncm.github.io/wamods/icon.png
 Name: WAMods
 Sileodepiction: https://stefanncm.github.io/wamods/depictions/wamods.json
 
+Package: com.stefanncm.wamods
+Version: 1.1.2
+Architecture: iphoneos-arm64e
+Maintainer: stefanncm
+Installed-Size: 408
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: debs/WAMods_1.1.2_roothide_iphoneos-arm64e.deb
+Size: 38998
+MD5sum: 9bd35762c5a57cf9f4d4c17c62cf0b59
+SHA1: 0ea4c92f422f46d4289d4912fb97e9e449021fc3
+SHA256: 6d307a23975d7c84ffb7e44396535e851d88b4a50fa9677158078386545e8d42
+Section: Tweaks
+Homepage: https://github.com/stefanncm/wamods
+Description: WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide): hide the Updates and Communities tabs, hide the Meta AI and AI character buttons, hide the Status pictures above the chat list, reorder the tabs.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/wamods/depictions/wamods.html
+Icon: https://stefanncm.github.io/wamods/icon.png
+Name: WAMods
+Sileodepiction: https://stefanncm.github.io/wamods/depictions/wamods.json
+
+Package: com.stefanncm.wamods
+Version: 1.1.2
+Architecture: iphoneos-arm64
+Maintainer: stefanncm
+Installed-Size: 408
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: debs/WAMods_1.1.2_rootless_iphoneos-arm64.deb
+Size: 39050
+MD5sum: 28cc64d3414c1a065f5ac90a29eff9a9
+SHA1: 53703c75a50c4547fd6df9c283a629d137e38fed
+SHA256: b3518e8334efa2ff1b530fc5d17990f5b725f43abaa02aedd5cc4a4d30cd8a45
+Section: Tweaks
+Homepage: https://github.com/stefanncm/wamods
+Description: WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide): hide the Updates and Communities tabs, hide the Meta AI and AI character buttons, hide the Status pictures above the chat list, reorder the tabs.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/wamods/depictions/wamods.html
+Icon: https://stefanncm.github.io/wamods/icon.png
+Name: WAMods
+Sileodepiction: https://stefanncm.github.io/wamods/depictions/wamods.json
+

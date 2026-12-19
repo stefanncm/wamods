@@ -14,7 +14,7 @@
           "markdown": "Free WhatsApp mods for **iOS 15, 16 and 17** on **Dopamine** and **RootHide**.\n\n- Hide the **Updates** and **Communities** tabs\n- Hide the **Meta AI** and **AI character** buttons\n- Hide the **Status** pictures above the chat list\n- Choose the **order of the tabs**\n- Master **Enabled** switch\n\nSettings: Settings > WAMods. Close and reopen WhatsApp after changing an option."
         },
         { "class": "DepictionSeparatorView" },
-        { "class": "DepictionTableTextView", "title": "Version", "text": "1.1.1" },
+        { "class": "DepictionTableTextView", "title": "Version", "text": "1.1.2" },
         { "class": "DepictionTableTextView", "title": "Compatibility", "text": "iOS 15, 16 and 17 (Dopamine & RootHide)" },
         { "class": "DepictionTableTextView", "title": "Price", "text": "Free" },
         { "class": "DepictionTableTextView", "title": "License", "text": "GPL-3.0" },
