@@ -2,7 +2,7 @@
 // Licensed under the GNU General Public License v3.0 or later. See LICENSE.
 
 // WAMods - WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide).
-// Split out of Orbit's WhatsApp section so it can grow on its own; it will be merged back into Orbit later.
+// Orbit's WhatsApp section, moved here for good in Orbit 2.7.5 (WhatsApp changes often; fixes here don't bump Orbit).
 // Settings: Settings > WAMods (domain com.stefanncm.wamods).
 // SpringBoard only copies the settings to <jbroot>/var/mobile/Library/Preferences/com.stefanncm.wamods.plist,
 // where WhatsApp (sandboxed) can read them. All the hooks run inside WhatsApp.
@@ -67,6 +67,23 @@ static void LoadPrefs(void) {
     if (d.count == 0) {
         NSDictionary *f = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/com.stefanncm.wamods.plist"];
         if (f) [d addEntriesFromDictionary:f];
+    }
+    if (gIsSpringBoard && !d[@"migratedFromOrbit"]) {
+        // first run: take over the WhatsApp choices made in Orbit (its WhatsApp page moved here in Orbit 2.7.5)
+        CFStringRef orbit = CFSTR("com.stefanncm.orbit");
+        CFPreferencesAppSynchronize(orbit);
+        NSUInteger n = 0;
+        for (NSString *k in @[@"hideWAUpdatesTab", @"hideWACommunitiesTab", @"hideWAMetaAI", @"hideWAAIButton", @"waTabOrder"]) {
+            if (d[k]) continue;   // already chosen in WAMods
+            id v = (__bridge_transfer id)CFPreferencesCopyValue((__bridge CFStringRef)k, orbit, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+            if (!v) continue;
+            CFPreferencesSetValue((__bridge CFStringRef)k, (__bridge CFPropertyListRef)v, WAM_DOMAIN, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+            d[k] = v; n++;
+        }
+        CFPreferencesSetValue(CFSTR("migratedFromOrbit"), kCFBooleanTrue, WAM_DOMAIN, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+        CFPreferencesSynchronize(WAM_DOMAIN, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+        d[@"migratedFromOrbit"] = @YES;
+        NSLog(@"[WAMods] took over %lu WhatsApp settings from Orbit", (unsigned long)n);
     }
     NSString *mirror = MirrorPath();
     if (gIsSpringBoard) {

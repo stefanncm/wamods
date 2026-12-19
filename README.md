@@ -10,7 +10,7 @@ WhatsApp mods for jailbroken **iOS 15, 16 and 17** on **Dopamine** (rootless) an
 
 Settings: **Settings > WAMods**. Close and reopen WhatsApp after changing an option.
 
-These mods started as Orbit's WhatsApp section. WAMods lets them grow on their own; they will be merged back into [Orbit](https://github.com/stefanncm/orbit) later.
+These mods started as [Orbit](https://github.com/stefanncm/orbit)'s WhatsApp section, which moved here in Orbit 2.7.5. WAMods takes over the WhatsApp choices made in Orbit on its first run.
 
 ## Install
 
