@@ -38,3 +38,43 @@ Icon: https://stefanncm.github.io/wamods/icon.png
 Name: WAMods
 Sileodepiction: https://stefanncm.github.io/wamods/depictions/wamods.json
 
+Package: com.stefanncm.wamods
+Version: 1.1.0
+Architecture: iphoneos-arm64e
+Maintainer: stefanncm
+Installed-Size: 404
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: debs/WAMods_1.1.0_roothide_iphoneos-arm64e.deb
+Size: 37094
+MD5sum: ad48b0a0391e973ed34c05a855871f4a
+SHA1: 02fc0fd1b2834fdd0c0cd123f940a12767b21ff3
+SHA256: 55a40214daf5fc311d312189dd935ae99cbfafde2f51d797389233084b328b84
+Section: Tweaks
+Homepage: https://github.com/stefanncm/wamods
+Description: WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide): hide the Updates and Communities tabs, hide the Meta AI and AI character buttons, hide the Status pictures above the chat list, reorder the tabs.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/wamods/depictions/wamods.html
+Icon: https://stefanncm.github.io/wamods/icon.png
+Name: WAMods
+Sileodepiction: https://stefanncm.github.io/wamods/depictions/wamods.json
+
+Package: com.stefanncm.wamods
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Maintainer: stefanncm
+Installed-Size: 404
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: debs/WAMods_1.1.0_rootless_iphoneos-arm64.deb
+Size: 37168
+MD5sum: 28debf62de2ab8855df6a183265f5928
+SHA1: 9c1d398d98e8a94fb5700ec1625a903f9d5a970e
+SHA256: fe775d5181e1fa838a639a97bdf48986f2814d5852c4ce58b898fa3c8bd922ca
+Section: Tweaks
+Homepage: https://github.com/stefanncm/wamods
+Description: WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide): hide the Updates and Communities tabs, hide the Meta AI and AI character buttons, hide the Status pictures above the chat list, reorder the tabs.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/wamods/depictions/wamods.html
+Icon: https://stefanncm.github.io/wamods/icon.png
+Name: WAMods
+Sileodepiction: https://stefanncm.github.io/wamods/depictions/wamods.json
+
