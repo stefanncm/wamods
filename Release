@@ -1,33 +1,33 @@
 Architectures: iphoneos-arm64 iphoneos-arm64e
 Codename: ios
 Components: main
-Date: Sat, 19 Dec 2026 08:49:08 +0000
+Date: Sat, 19 Dec 2026 08:58:57 +0000
 Description: WAMods - WhatsApp mods for iOS 15, 16 and 17 (Dopamine & RootHide)
 Label: WAMods
 Origin: WAMods
 Suite: stable
 Version: 1.0
 MD5Sum:
- 146c1e85b44f055edebd5ecef2423e3b             3608 Packages
- d5da081f948e6b88647bc12dd0a46ff5             1070 Packages.bz2
- 82ae8dc5489e8b065570f2ca84a4bc2c              906 Packages.gz
- 7c0cfb5e67fb51a90451a46d5a45c52c              960 Packages.xz
- d9b266a4a658de60abf5f623016ed4ab              885 Packages.zst
+ 9469f408b808ee0bb6011b00b21f51c4             5458 Packages
+ 383f8d8832e0e5919b56eca602253682             1375 Packages.bz2
+ 6b8829045671ec86e7b98688a9e8746c             1124 Packages.gz
+ 293dd281c609b05f0426f0527e4c106a             1144 Packages.xz
+ 659b24823489ef31d99639a16891be61             1075 Packages.zst
 SHA1:
- 97f38c4aeb1d153373f6a09acbb3fdb99bfd3fe1             3608 Packages
- ba3770844249799f7c7062a11022547167403db4             1070 Packages.bz2
- 9cbe5cad65d908c91ef3471401f5de2af99e1c81              906 Packages.gz
- 620f7a384b8dce90a5e511fc907e0e0d3b316ca4              960 Packages.xz
- 32c10c8a58f1b09c66b7502fee3fea2ebb071255              885 Packages.zst
+ b1e1f0422aa1c132d3b76c0a4fb75a2444deaa48             5458 Packages
+ 4f319f1d8b4dcbca4a00f45e9815678d5e3c73c0             1375 Packages.bz2
+ 02170bb53abba64939106a5ebe34409b290874c4             1124 Packages.gz
+ 74b32e58f23af3757e94767bdf10d0fa72f02ef5             1144 Packages.xz
+ 5e87fb92090e9f231fe733e7b942545fa64b249e             1075 Packages.zst
 SHA256:
- a5465485f0291ee14fb7c6f153115eefa2d2a6fc60b58b7f217238d87b452983             3608 Packages
- 4996eaeac1228b89006d07872262b5aa5fd39d9b2a453fdb54b48806ae86ef74             1070 Packages.bz2
- 20a4fe78a1c9285c00661e9688f4305b4e426e26731652c5f934b7e4bf63de37              906 Packages.gz
- 8159ed8488c6505654db2b490296a3d625793674d32e6ffc90c8fd7e8251691e              960 Packages.xz
- 73d0efe24cd20693cda7720678544e59ea7e6f2852c7d28fb5a002b51509aa7d              885 Packages.zst
+ 0b7322bf413fece36a9f5b0a51a529d1ed5764db743a471401db4b1d7003ba10             5458 Packages
+ 3b78c0d53a4b5a41f3fdd5cec4f0f375a3c163c60364ec8278b28fda6bf2b01b             1375 Packages.bz2
+ 38ae8a03ab9b1f3af7e279ea84993216628d994463b7827f4898f073b66cac2d             1124 Packages.gz
+ b4ed853f117fc45b8307302c1cd47bd600cbba899e3f85833b466fbc7373c884             1144 Packages.xz
+ 7595da3890f534d5bf279e1c0562005cd62e43ce53bd731c5d545402427487a3             1075 Packages.zst
 SHA512:
- 510face09224420212f103d61c1eb675fc48df729d1a4e925631a23b844c99dc0b27002df2f420ec6d75f6b46e3ba7666e340db4be67aca5d83adc6df4701c20             3608 Packages
- e0c4dccc1ca39e6b7d30ba5393c526532997b133ccf29620c44057efb8b6a76e6673f0d940467dfe6241481c16d23fb36f9da323f61392d830fdfa8373719077             1070 Packages.bz2
- 0ca0ff3a8434812bb8fbe5ae9f2cc6d28f38f0b7d1633e9f1a33adc2e8bcd37600cf6747523c4bea58c5f0789430babf8dd7b96160c4394d1be2dbec1d6707a7              906 Packages.gz
- 04e88842e70d12273365b07130222f15d45aafdc53536a1da5fdae461f530c4007429c39fb60e5e3f1f5f6bccd5f817446aaa2d4851084c380f3eaeade08b956              960 Packages.xz
- f21d1d5996a5bd2413792b750fc92b1c6b6c8d422c8e44b445ef85775d7e7035856980c66548680118acab0e6ed0273cff4412a0ddf40eb0186975d97bcd2a59              885 Packages.zst
+ 80a0be4fa002b28828da8b9d09a2b76e440dce15072424e657c779a1f78861d56eb8362d285af03d426eeeedcfed3ef49f78c296f7ea77a8332062f78abfc015             5458 Packages
+ 676ec41bf5c600158928956d9d3a2ab44b5c83a43c0b045cbe7d910626f20c1ab3e1314173467a2d8bac94479bd1dd27b6f38d8b912d2903ca543033920bcdff             1375 Packages.bz2
+ 3a5a91e5ec2e2b2d4cdaa18af8e704c92c7a7f47719cbfc87e5d1884d8e55ac49bbe9938b8a3d063cecbc06d2989bd9e18b97e5825ebc008e20ed39718b16179             1124 Packages.gz
+ 65d03884948944cf5d31ef4f00c5992348a53f7e393b7d1b7349ac1e9922d7251be3c3e77157d54453013cfdd88ee39f5a9fdf9266145918e13fbde6cb28441e             1144 Packages.xz
+ 7d1b4b28b4b9b0bacde73b4347f7924cc6e46792011ae9d9683aef582786e41c253a94cd7ea6194eab6ec79975d907b5826408ce10d82fcda2c5a209884469af             1075 Packages.zst
