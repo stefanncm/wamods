@@ -1,8 +1,8 @@
 Package: com.stefanncm.wamods
 Name: WAMods
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm64e
-Description: WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide): hide the Updates and Communities tabs, hide the Meta AI and AI character buttons, reorder the tabs.
+Description: WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide): hide the Updates and Communities tabs, hide the Meta AI and AI character buttons, hide the Status pictures above the chat list, reorder the tabs.
 Maintainer: stefanncm
 Author: stefanncm
 Section: Tweaks

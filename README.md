@@ -4,6 +4,7 @@ WhatsApp mods for jailbroken **iOS 15, 16 and 17** on **Dopamine** (rootless) an
 
 - Hide the Updates and Communities tabs
 - Hide the Meta AI and AI character buttons
+- Hide the Status pictures above the chat list
 - Choose the order of the tabs
 - Master Enabled switch
 

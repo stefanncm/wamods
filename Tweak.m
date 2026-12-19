@@ -286,6 +286,129 @@ static void new_waTabBarSetItems(UITabBar *self, SEL _cmd, NSArray *items, BOOL 
     orig_waTabBarSetItems(self, _cmd, WAOrderItems(WAFilterTabItems(items)), animated);
 }
 
+#pragma mark - Status bar in Chats (the stacked avatars in the title and the big row you pull down)
+
+// WhatsApp's class names for this aren't known yet, so it goes by name: a view whose class name talks
+// about Status / Stories together with a tray, rail, carousel, facepile... Every such class seen is kept
+// in gWASeen and shown by Find WhatsApp Buttons, so the match can be made exact later.
+static NSMutableArray<NSString *> *gWASeen;
+static BOOL WANameHas(NSString *n, NSArray<NSString *> *parts) {
+    for (NSString *p in parts) if ([n rangeOfString:p].location != NSNotFound) return YES;   // case matters: "History" isn't a Story
+    return NO;
+}
+static BOOL WAIsOwnClass(NSString *n) { return !([n hasPrefix:@"UI"] || [n hasPrefix:@"_UI"] || [n hasPrefix:@"CA"] || [n hasPrefix:@"NS"]); }
+static BOOL WAStatusish(NSString *n) {   // anything about Status / Stories (not the iOS status bar)
+    return WAIsOwnClass(n) && WANameHas(n, @[@"Status", @"Story", @"Stories", @"Facepile"]) && !WANameHas(n, @[@"StatusBar"]);
+}
+static BOOL WAStatusTrayName(NSString *n) {   // the Status row itself
+    return WAStatusish(n) && WANameHas(n, @[@"Tray", @"Rail", @"Carousel", @"Strip", @"Facepile", @"Shelf"]);
+}
+static void WARemember(NSString *n, BOOL hidden) {
+    if (!gWASeen) gWASeen = [NSMutableArray array];
+    NSString *e = hidden ? [n stringByAppendingString:@" (hidden)"] : n;
+    if (![gWASeen containsObject:e] && gWASeen.count < 80) [gWASeen addObject:e];
+}
+// Only inside the Chats tab (the Updates tab has its own Status list, which stays)
+static BOOL WAInChatsTab(UIView *v) {
+    for (UIResponder *r = v; r; r = r.nextResponder) {
+        if (![r isKindOfClass:UIViewController.class]) continue;
+        UIViewController *vc = (UIViewController *)r;
+        UIViewController *tab = vc.navigationController ?: vc;
+        while (tab.parentViewController && ![tab.parentViewController isKindOfClass:UITabBarController.class]) tab = tab.parentViewController;
+        if (![tab.parentViewController isKindOfClass:UITabBarController.class]) continue;
+        UIViewController *top = [tab isKindOfClass:UINavigationController.class] ? ((UINavigationController *)tab).viewControllers.firstObject : nil;
+        NSString *cls = [NSString stringWithFormat:@"%@ %@", NSStringFromClass(tab.class), top ? NSStringFromClass(top.class) : @""];
+        return [WATabKeyFor(tab.tabBarItem.title, tab.tabBarItem.accessibilityIdentifier, tab.tabBarItem.accessibilityLabel, cls) isEqualToString:@"chats"];
+    }
+    return NO;
+}
+static void WACollapse(UIView *v) {
+    WAHide(v);
+    // give the space back where WhatsApp sizes it with constraints
+    NSLayoutConstraint *h = objc_getAssociatedObject(v, @selector(WACollapse));
+    if (!h) {
+        h = [v.heightAnchor constraintEqualToConstant:0];
+        h.priority = UILayoutPriorityRequired - 1;
+        h.active = YES;
+        objc_setAssociatedObject(v, @selector(WACollapse), h, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+}
+static void (*orig_waViewMoved)(UIView *, SEL);
+static void new_waViewMoved(UIView *self, SEL _cmd) {
+    orig_waViewMoved(self, _cmd);
+    if (!self.window) return;
+    static NSMutableDictionary<NSString *, NSNumber *> *kind;   // 0 other, 1 statusish, 2 tray
+    if (!kind) kind = [NSMutableDictionary dictionary];
+    NSString *n = NSStringFromClass(self.class);
+    NSNumber *k = kind[n];
+    if (!k) { k = @(WAStatusTrayName(n) ? 2 : WAStatusish(n) ? 1 : 0); kind[n] = k; }
+    if (!k.intValue) return;
+    BOOL hide = k.intValue == 2 && B(@"hideWAStatusTray") && WAInChatsTab(self);
+    WARemember(n, hide);
+    if (hide) { WACollapse(self); Log(@"status: hid %@", n); }
+}
+// The title: WhatsApp puts the stacked avatars in the Chats screen's title. Put the plain title back.
+static BOOL WATitleIsStatus(UIView *v, int depth) {
+    if (!v || depth > 5) return NO;
+    if (WAStatusish(NSStringFromClass(v.class))) return YES;
+    for (UIView *sv in v.subviews) if (WATitleIsStatus(sv, depth + 1)) return YES;
+    return NO;
+}
+static void (*orig_waSetTitleView)(UINavigationItem *, SEL, UIView *);
+static void WAPlainTitle(UINavigationItem *item) {
+    orig_waSetTitleView(item, @selector(setTitleView:), nil);
+    if (!item.title.length) item.title = @"Chats";
+    Log(@"status: title view replaced by '%@'", item.title);
+}
+static void new_waSetTitleView(UINavigationItem *self, SEL _cmd, UIView *v) {
+    if (v && B(@"hideWAStatusTray") && WATitleIsStatus(v, 0)) { WARemember(NSStringFromClass(v.class), YES); WAPlainTitle(self); return; }
+    orig_waSetTitleView(self, _cmd, v);
+    if (v && B(@"hideWAStatusTray")) {
+        // the avatars may only be added after the view is set
+        __weak UINavigationItem *wi = self; __weak UIView *wv = v;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(NSEC_PER_SEC / 2)), dispatch_get_main_queue(), ^{
+            if (wi && wv && wi.titleView == wv && WATitleIsStatus(wv, 0)) { WARemember(NSStringFromClass(wv.class), YES); WAPlainTitle(wi); }
+        });
+    }
+}
+static void InitStatusTray(void) {
+    Hook("UIView", @selector(didMoveToWindow), (IMP)new_waViewMoved, (IMP *)&orig_waViewMoved);
+    if (B(@"hideWAStatusTray")) Hook("UINavigationItem", @selector(setTitleView:), (IMP)new_waSetTitleView, (IMP *)&orig_waSetTitleView);
+}
+
+// Chats screen: its title view and the views in the top part of the screen (for Find WhatsApp Buttons)
+static void WATree(UIView *v, int depth, NSMutableArray *out) {
+    if (!v || depth > 4 || out.count > 40) return;
+    [out addObject:[NSString stringWithFormat:@"%@%@ %@", [@"" stringByPaddingToLength:depth * 2 withString:@" " startingAtIndex:0],
+                    NSStringFromClass(v.class), NSStringFromCGRect(v.frame)]];
+    for (UIView *sv in v.subviews) WATree(sv, depth + 1, out);
+}
+static void WATopViews(UIView *v, CGFloat maxY, NSMutableArray *out, NSMutableSet *seen) {
+    for (UIView *sv in v.subviews) {
+        if (out.count > 50) return;
+        CGRect r = [sv convertRect:sv.bounds toView:nil];
+        if (r.origin.y > maxY) continue;
+        NSString *n = NSStringFromClass(sv.class);
+        if (WAIsOwnClass(n) && ![seen containsObject:n] && r.size.width > 20 && r.size.height > 20) {
+            [seen addObject:n];
+            [out addObject:[NSString stringWithFormat:@"%@ %@%@", n, NSStringFromCGRect(r), sv.hidden ? @" hidden" : @""]];
+        }
+        WATopViews(sv, maxY, out, seen);
+    }
+}
+static NSString *WAChatsHeaderReport(UIWindow *win) {
+    UIViewController *root = win.rootViewController, *sel = nil;
+    if ([root isKindOfClass:UITabBarController.class]) sel = ((UITabBarController *)root).selectedViewController;
+    UIViewController *list = [sel isKindOfClass:UINavigationController.class] ? ((UINavigationController *)sel).topViewController : sel;
+    NSMutableArray *title = [NSMutableArray array], *top = [NSMutableArray array];
+    WATree(list.navigationItem.titleView, 0, title);
+    WATopViews(win, win.bounds.size.height * 0.3, top, [NSMutableSet set]);
+    return [NSString stringWithFormat:@"screen: %@ title='%@'\ntitle view:\n%@\n\ntop views:\n%@\n\nstatus classes:\n%@",
+            list ? NSStringFromClass(list.class) : @"-", list.navigationItem.title ?: @"-",
+            title.count ? [title componentsJoinedByString:@"\n"] : @"(none)",
+            [top componentsJoinedByString:@"\n"], gWASeen.count ? [gWASeen componentsJoinedByString:@"\n"] : @"(none)"];
+}
+
 // "Find WhatsApp Buttons": list button-sized views on the right side of the screen
 static void WACollect(UIView *v, NSMutableArray *out, CGFloat W) {
     for (UIView *sv in v.subviews) {
@@ -320,8 +443,8 @@ static void WAShowButtonList(void) {
     for (UITabBar *bar in bars)
         for (UITabBarItem *it in bar.items)
             [tabs addObject:[NSString stringWithFormat:@"item '%@' id=%@", WAClean(it.title), it.accessibilityIdentifier ?: @"-"]];
-    NSString *msg = [NSString stringWithFormat:@"root %@\ntabs: %@\n\n%@", NSStringFromClass(root.class),
-                     [tabs componentsJoinedByString:@", "], [rows componentsJoinedByString:@"\n"]];
+    NSString *msg = [NSString stringWithFormat:@"root %@\ntabs: %@\n\n%@\n\n%@", NSStringFromClass(root.class),
+                     [tabs componentsJoinedByString:@", "], [rows componentsJoinedByString:@"\n"], WAChatsHeaderReport(win)];
     UIAlertController *a = [UIAlertController alertControllerWithTitle:@"WAMods: WhatsApp buttons" message:msg preferredStyle:UIAlertControllerStyleAlert];
     [a addAction:[UIAlertAction actionWithTitle:@"Copy" style:UIAlertActionStyleDefault handler:^(UIAlertAction *x) { UIPasteboard.generalPasteboard.string = msg; }]];
     [a addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleCancel handler:nil]];
@@ -338,6 +461,7 @@ static void InitWhatsApp(void) {
         TryHookWA();
         _dyld_register_func_for_add_image(WAImageAdded);
     }
+    if (B(@"hideWAStatusTray") || B(@"findWAButtons")) InitStatusTray();
     if (B(@"findWAButtons"))
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ WAShowButtonList(); });
 }
