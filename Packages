@@ -1,0 +1,40 @@
+Package: com.stefanncm.wamods
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: stefanncm
+Installed-Size: 400
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: debs/WAMods_1.0.0_rootless_iphoneos-arm64.deb
+Size: 32806
+MD5sum: 79fafd2ae0cb3c52f2def5bcc289dcdb
+SHA1: 17bb5b2ccbd3d42c62685a386d19a948467e8933
+SHA256: 3cfe0c0f55eb20c0a1bfd28c8a4ba15f7a7afdf3ab8c1125b2eaf48c67b752fe
+Section: Tweaks
+Homepage: https://github.com/stefanncm/wamods
+Description: WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide): hide the Updates and Communities tabs, hide the Meta AI and AI character buttons, reorder the tabs.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/wamods/depictions/wamods.html
+Icon: https://stefanncm.github.io/wamods/icon.png
+Name: WAMods
+Sileodepiction: https://stefanncm.github.io/wamods/depictions/wamods.json
+
+Package: com.stefanncm.wamods
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Maintainer: stefanncm
+Installed-Size: 400
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: debs/WAMods_1.0.0_roothide_iphoneos-arm64e.deb
+Size: 32718
+MD5sum: d9a713fc56b4425e3909045b7ce9284d
+SHA1: 85a0c0912d1eceb95eea310454f61cd2fc8ffcc4
+SHA256: 444d32f7683078414317b31c091617256c11953fbf535c07863b2149966bacf8
+Section: Tweaks
+Homepage: https://github.com/stefanncm/wamods
+Description: WhatsApp mods for iOS 15, 16 and 17 (Dopamine rootless and RootHide): hide the Updates and Communities tabs, hide the Meta AI and AI character buttons, reorder the tabs.
+Author: stefanncm
+Depiction: https://stefanncm.github.io/wamods/depictions/wamods.html
+Icon: https://stefanncm.github.io/wamods/icon.png
+Name: WAMods
+Sileodepiction: https://stefanncm.github.io/wamods/depictions/wamods.json
+

@@ -1,0 +1,33 @@
+Architectures: iphoneos-arm64 iphoneos-arm64e
+Codename: ios
+Components: main
+Date: Sat, 19 Dec 2026 08:25:00 +0000
+Description: WAMods - WhatsApp mods for iOS 15, 16 and 17 (Dopamine & RootHide)
+Label: WAMods
+Origin: WAMods
+Suite: stable
+Version: 1.0
+MD5Sum:
+ 78db430b91efd0e688272b70080891b1             1758 Packages
+ 74f6de36e06eaf780c95391aa0c72f16              799 Packages.bz2
+ 09d96b9699ca03729747cd1679a3be89              658 Packages.gz
+ cfc44bd085bab397acc9bdd3ff4f900b              732 Packages.xz
+ ea12ca6e67a698dd04735326f83a5f30              651 Packages.zst
+SHA1:
+ fb8d54b60536e19c6050154a7741053b92f721c0             1758 Packages
+ 8fae9367582625ecaf92cbc10bc7956661d4e910              799 Packages.bz2
+ 57d53b133b7ce2081badd40402c94358179086bd              658 Packages.gz
+ 2fd39f0eb050832a679ac57408b4317d1b0720ec              732 Packages.xz
+ 46530313c9271cbf2dc125469c59f9e698ba0fca              651 Packages.zst
+SHA256:
+ 00e395d645489d7f9e79a9b7b5b1e688c60150cb4d1365b35b132c58df749a23             1758 Packages
+ f488d91e7a567291506cbb05162221c9f9c6831ccd4d6c9cdfac43f512412574              799 Packages.bz2
+ dff6203cbc6437df66b0abb2a2725334ecf087ef10c9d89e03d7ea22a52a3f85              658 Packages.gz
+ cdba239fdf780d9e83f158ee5bc1c0b205f0a5f1ae65dacde9d78bb8dae6c2ad              732 Packages.xz
+ 90dad1eff9a18da40b8541834daa05616295c9c7950b455aaf717cc014d46615              651 Packages.zst
+SHA512:
+ e2a5552e36c9be6a4e97b690d2fef18acea39ef7f074df5d990d303da4c3483c5d508432c3a1af0e8f394d61d3bfce329241cad073e1aba563b14e401461172d             1758 Packages
+ 836ac3f4e86b0c0db9aac9921685fd1f929f5b6467a624f956f6b0258690a961d6a9b8113fc6104d36e4c96959c84465690386d9d6d2d98f65e7549ae15a7abb              799 Packages.bz2
+ a7cb7a7b1d2d67a771e68f161d64289585748532f1b6372d1a88e25d42fe0cf59bdd95182a5f09a8f9cfde0603380f6bbae8ea3c7a4dce2fb555c6b6877f00d5              658 Packages.gz
+ ba91f1b64706f79aa021f31c3d35c9d504e5ac783b804bbe0d3627dca83a02b1076502683a351668626cd5698e1877a37d77dd532c4175a7805824a84dd507ca              732 Packages.xz
+ 1b201322ce5ed9c190e7e8928a6037897fc135498dced1260cdf34d301e55271daf28f6d523be84b3477a3d69fc1a83e172c8d50a627e06a38c584f32af4e792              651 Packages.zst
